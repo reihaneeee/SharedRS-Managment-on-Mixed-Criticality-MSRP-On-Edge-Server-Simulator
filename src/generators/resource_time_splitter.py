@@ -13,13 +13,13 @@ def rand_fixed_sum(n, total):
     cuts = [0] + cuts + [total]
     return [cuts[i+1] - cuts[i] for i in range(n)]
 
-def split_node_by_resources(node, T):
+def split_node_by_resources(node, T, csp_param=None):
     """
         Dividing the node execution time into normal and critical parts based on the requested resources.
         output: A list of dictionaries in the form {'type': 'normal', 'critical', 'resource_id':id, 'duration':time}
     """
     # Select CSP (which is the percentage of total execution time allocated to critical section) between 0.1 and 1
-    CSP = random.uniform(0.1, 1.0)
+    CSP = csp_param if csp_param is not None else random.uniform(0.1, 1.0)
 
     # Tptal node time for both normal and overflow conditions
     total_time_normal = node.C_LO

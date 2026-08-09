@@ -12,7 +12,8 @@ class Task:
         self.is_overflow_candidate = False   
         
         self.ccr = 0.0                       
-        self.communication_costs = {}        
+        self.communication_costs_normal = {}   
+        self.communication_costs_overflow = {}      
 
     def get_internal_nodes(self):
         return [n for n in self.nodes if n.id not in (self.source_id, self.sink_id)]
